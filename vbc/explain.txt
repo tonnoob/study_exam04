@@ -1,0 +1,15 @@
+O que eu fiz a entrega foi o vbc_example.c, no qual é menor
+eu apenas copiei o given_code e apaguei quase todas as funções exceto:
+- int main(int argc, char **argv);
+- void unexpected(char c);
+- int expect(char **s, char c);
+
+Essa ultima que eu transformo em "int expr(void)" pois a estrutura é parecida.
+Outra coisa que me ajudou, é lembrar como chamar a variavel global da forma correta (char *s)
+
+Se tiver como parametro eu coloco o "*" tipo "*s++" geralmente nos parametros dos while e if
+agora se eu tiver citando fora disso eu apenas coloco "s++" sem o "*"
+
+pra compilar é normal -> cc -Wall -Wextra vbc_example.c -o vbc_example (mas no exame coloca o nome certo "vbc.c")
+-----------------------
+A vbc_example2.c é basicamente se voce acha mais facil arrumar o que ja foi dado.

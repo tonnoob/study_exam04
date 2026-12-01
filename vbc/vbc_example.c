@@ -1,6 +1,6 @@
 #include <stdio.h>
 #include <stdlib.h>
-#include "vbc.h"
+int expr(void);
 
 char *s;
 
@@ -50,24 +50,25 @@ int expr(void)
 
 int check_input(char *str)
 {
-    int parentheses = 0;
-    int i = 0;
-    char last = '\0';
+    int     p = 0;
+    int     i = 0;
+    char    last = '\0';
 
     while (str[i])
     {
         if (str[i] == '(')
-            parentheses++;
+            p++;
         else if (str[i] == ')')
-            parentheses--;
-        else if ((str[i] < '0' || str[i] > '9') &&
-                 str[i] != '+' && str[i] != '*')
+            p--;
+        if (((str[i] < '0' || str[i] > '9') && //if not number
+             (str[i] != '(' && str[i] != ')') && // if not parenthese
+             (str[i] != '+' && str[i] != '*'))) // if not signal
         {
             unexpected(str[i]);
             return 1;
         }
         if (str[i] >= '0' && str[i] <= '9' &&
-            str[i + 1] >= '0' && str[i + 1] <= '9')
+            str[i + 1] >= '0' && str[i + 1] <= '9') // se quiser usar a is_digit pode usar tbm
         {
             unexpected(str[i + 1]);
             return 1;
@@ -75,12 +76,13 @@ int check_input(char *str)
         last = str[i];
         i++;
     }
-    if (parentheses > 0)
+    // depois que saiu do while é molezinha só verifica o valor de p e se o ultimo char nao é sinal
+    if (p > 0)
     {
         unexpected('(');
         return 1;
     }
-    if (parentheses < 0)
+    if (p < 0)
     {
         unexpected(')');
         return 1;
